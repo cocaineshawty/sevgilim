@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24.11.2025 ∞</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #ffe5f0 0%, #ffd6e8 45%, #ffc8df 100%);
+      color: #5f2342;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .kalp-alani {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ucan-kalp {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.8);
+      animation: uc linear infinite;
+    }
+
+    @keyframes uc {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(150, 49, 95, 0.12);
+      margin-top: 25px;
+    }
+
+    .buyuk-kalp {
+      font-size: 38px;
+      margin-bottom: 10px;
+      animation: atis 1.2s infinite;
+      color: #e6498f;
+    }
+
+    @keyframes atis {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: #d63384;
+      margin-bottom: 12px;
+    }
+
+    .hero-yazi {
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: 1.08rem;
+    }
+
+    .sayac {
+      margin: 22px auto 0;
+      display: inline-block;
+      background: #fff0f6;
+      color: #c2185b;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      box-shadow: 0 8px 18px rgba(214, 51, 132, 0.08);
+    }
+
+    .bolum {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 10px 25px rgba(150, 49, 95, 0.10);
+    }
+
+    .bolum h2 {
+      text-align: center;
+      color: #c2185b;
+      margin-bottom: 18px;
+      font-size: 1.7rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .olay {
+      background: #fff4f8;
+      border-left: 5px solid #f48fb1;
+      padding: 14px 16px;
+      border-radius: 16px;
+      line-height: 1.8;
+    }
+
+    .galeri {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .galeri img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      transition: 0.3s;
+    }
+
+    .galeri img:hover {
+      transform: scale(1.03);
+    }
+
+    .kartlar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .mini-kart {
+      background: #fff7fb;
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+      line-height: 1.7;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .mektup {
+      line-height: 2;
+      white-space: pre-line;
+      font-size: 1.05rem;
+      text-align: left;
+    }
+
+    .buton-alani {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      background: #ec5c97;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 10px 20px rgba(236, 92, 151, 0.20);
+    }
+
+    button:hover {
+      background: #d63384;
+      transform: translateY(-2px);
+    }
+
+    #surpriz,
+    #gizliMektup {
+      display: none;
+      margin-top: 18px;
+      background: #ffe8f1;
+      padding: 18px;
+      border-radius: 18px;
+      line-height: 1.8;
+    }
+
+    .alt {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.95rem;
+      color: #8c4c6d;
+    }
+
+    @media (max-width: 650px) {
+      .hero,
+      .bolum {
+        padding: 20px;
+      }
+
+      .galeri img {
+        height: 210px;
+      }
+    }
+
+    #girisEkrani{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ffd6e8;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-size:35px;
+color:#d63384;
+z-index:999;
+animation:fadeOut 4s forwards;
+}
+
+#girisEkrani p{
+font-size:20px;
+margin-top:10px;
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+  </style>
+</head>
+<body>
+
+  <div class="kalp-alani" id="kalpAlani"></div>
+
+  <div class="container">
+
+    <div class="hero">
+      <div class="buyuk-kalp">♥</div>
+      <h1>[Sevgilim], iyi ki varsın</h1>
+      <p class="hero-yazi">
+        Saatlerdir bir şekilde bir şeyleri öğrenmeye çalışıyorum ve en büyük sebebi sana bu sürprizi hazırlayabilmekti.
+        Umarım beğenirsin bir tanem.
+      </p>
+
+      <div class="sayac" id="gunSayaci">
+        Birlikte geçen süre hesaplanıyor...
+      </div>
+    </div>
+
+    <div class="bolum">
+      <h2>Hakkımızda
+
+      </h2>
+      <div class="timeline">
+        <div class="olay">
+          <strong>[24.11.2025]]</strong><br>
+          O gün hala dün gibi aklımda ve işin komiği sana bu kadar aşık olacağımı, ciddi olacağımızı hiç düşünmemiştim. AmA iyi ki olmuş, iyi ki sen.
+        </div>
+
+        <div class="olay">
+          <strong>[25.01.2026]</strong><br>
+          Buraya geldiğin zaman beraber geçirdiğimiz her bir saniye sanki dünmüş gibi aklımda. Umarım yarın bir gün her günümüz beraber geçer sevgilim.
+        </div>
+
+        <div class="olay"> 
+          <strong>[28.01.2026]</strong><br>
+          O gün gerçekten seninle evlenmek istediğimi anladım, öncesinde de biliyordum fakat o gün gerçekten emin oldum çünkü gideceğin an geldiğinde kendimi çok eksik hissettim.
+        </div>
+      </div>
+    </div>
+
+    <div class="bolum">
+      <h2>Her Bir Zerrem</h2>
+      <div class="galeri">
+        <img src="endegerlim.jpg" alt="Fotoğraf 1">
+        <img src="askimgidecegizaman.jpg" alt="Fotoğraf 2">
+        <img src="kittyaskim.jpg" alt="Fotoğraf 3">
+        <img src="askimlasarilipuyurken.jpg" alt="Fotoğraf 4">
+      </div>
+    </div>
+
+    <div class="bolum">
+      <h2>Seninle İlgili</h2>
+      <div class="kartlar">
+        <div class="mini-kart">Kendinde kusur olarak gördüğün her şeyine aşkla bakıyorum</div>
+        <div class="mini-kart">Yanında kendim olabildiğim çekinmediğim tek insansın ve beni yargılamayacağını bilmek çok güzel hissettiriyor</div>
+        <div class="mini-kart">Hiç itiraf etmesem de kendimi güzel hissetmemi sağlıyorsun.</div>
+        <div class="mini-kart">Benim için aile kelimesinin sözlük anlamısın</div>
+      </div>
+    </div>
+
+    <div class="bolum">
+      <h2>Bir Taneme</h2>
+      <div class="mektup">
+Umarım sana sevgimi yeterince hissettirebiliyorumdur bebeğim, bazen kelimeler yetersiz oluyor. Hatta bizim için her zaman çünkü sana olan aşkım kadar gerçek hissettiren hiçbir şey yok bu hayatta benim için.
+Sen benim hayatımda tanıdığım en kalbi temiz insansın, çok masumsun ve gerçekten bebek gibisin. Bunları dediğim için belki yine "Ya hayır aşkım sensin bebek" diyeceksin ama sen gerçekten de benim bebeğimsin.
+Kendini bazen küçük görsen de, bir şey başaramadığını başaramayacağını da düşünsen, kendinden şüphe de duysan nefes aldığım süreç boyunca hatta ölümden sonra bir yaşam varsa orada bile seni her zaman destekleyeceğim.
+Çünkü aşk bunu gerektirir.
+      </div>
+
+      <div class="buton-alani">
+        <button onclick="surprizGoster()">Sürprizi Aç</button>
+        <button onclick="gizliMektupGoster()">Gizli Mektup</button>
+        <button onclick="muzikCal()">Müziği Aç</button>
+      </div>
+
+      <div id="surpriz">
+        Seninle evlenmek için sabırsızlanıyorum!!!
+      </div>
+
+      <div id="gizliMektup">
+        Aramız çok kötü bile olsa
+        seni sevdiğimi
+        ve hep seveceğimi
+        daima hatırla.
+        Kalbimdeki yerin kalbimden büyük sevgilim.
+      </div>
+    </div>
+
+    <div class="alt">
+      Bu sayfa sana olan aşkımla yapıldı. • [16.03.2026]
+    </div>
+
+  </div>
+
+  <audio id="muzik" loop autoplay>
+    <source src="muzik.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="girisEkrani">
+    <h1>Ada ❤️ Kerem</h1>
+    <p>24 Kasım 2025'ten beri birlikte</p>
+  </div>
+
+  <script>
+    function surprizGoster() {
+      document.getElementById("surpriz").style.display = "block";
+    }
+
+    function gizliMektupGoster() {
+      document.getElementById("gizliMektup").style.display = "block";
+    }
+
+    function muzikCal() {
+      document.getElementById("muzik").play();
+    }
+
+    // Giriş ekranı kaybolunca müziği otomatik başlat
+    setTimeout(function() {
+      var muzik = document.getElementById("muzik");
+      if (muzik.paused) {
+        muzik.play();
+      }
+    }, 4000);
+
+    const baslangicTarihi = new Date("2025-11-24");
+    const bugun = new Date();
+    const fark = bugun - baslangicTarihi;
+    const gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+
+    document.getElementById("gunSayaci").innerText =
+      "Birlikte geçen süre: " + gun + " gün";
+
+    const kalpAlani = document.getElementById("kalpAlani");
+
+    for (let i = 0; i < 22; i++) {
+      const kalp = document.createElement("div");
+      kalp.classList.add("ucan-kalp");
+      kalp.innerText = "♥";
+      kalp.style.left = Math.random() * 100 + "%";
+      kalp.style.fontSize = 14 + Math.random() * 24 + "px";
+      kalp.style.animationDuration = 6 + Math.random() * 6 + "s";
+      kalp.style.animationDelay = Math.random() * 5 + "s";
+      kalpAlani.appendChild(kalp);
+    }
+  </script>
+
+</body>
+</html>
